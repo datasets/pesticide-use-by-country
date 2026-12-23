@@ -1,0 +1,14 @@
+{
+ "retrieved": "2026-12-23",
+ "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+ "files": [
+  {
+   "name": "faostat-pesticides.csv.gz",
+   "url": "https://bulks-faostat.fao.org/production/Inputs_Pesticides_Use_E_All_Data_(Normalized).zip",
+   "zipBytes": 760053,
+   "zipSha256": "c59b42cc28b52213b63bfc92333e0ac95b158517929c67af1508395c1ec9c1c8",
+   "fileDate": "2026-07-29",
+   "rowsKept": 60781
+  }
+ ]
+}

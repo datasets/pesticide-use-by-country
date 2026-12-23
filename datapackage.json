@@ -1,0 +1,1414 @@
+{
+  "name": "pesticide-use-by-country",
+  "title": "Pesticide Use by Country",
+  "description": "Weedkillers, insecticides and fungicides used on farms in each country since 1990, in tonnes and per hectare. Brazil uses the most: about 755,000 tonnes in 2023, 15 times as much as in 1990.",
+  "keywords": [
+    "pesticide use by country",
+    "pesticide use per hectare",
+    "pesticides in Brazil",
+    "herbicide use by country",
+    "insecticide use by country",
+    "fungicide use",
+    "agricultural pesticides data",
+    "fao pesticides use"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (FAO database terms)",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Pesticides Use",
+      "path": "https://www.fao.org/faostat/en/#data/RP"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "minRows": 7200,
+      "key": [
+        "country",
+        "year"
+      ],
+      "maxKeyLoss": 0.02,
+      "dateField": "year",
+      "resources": {
+        "data/regions.csv": {
+          "minRows": 940,
+          "key": [
+            "region",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.05
+        },
+        "data/summary.csv": {
+          "minRows": 205,
+          "key": "country",
+          "dateField": "latest_year",
+          "maxKeyLoss": 0.02
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Pesticides used in farming, by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, with FAO's name. Mainland China, Hong Kong, Macao and Taiwan are separate rows.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166 three-letter country code. Blank for former states.",
+            "constraints": {
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "country (including territories), or former state for places that no longer exist, such as the USSR. A former state's rows stop when its successors start.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "country",
+                "former state"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_tonnes",
+            "type": "number",
+            "description": "All pesticides used in farming, tonnes of active ingredient (the chemical that does the work, not the bottled product). Blank where FAO marks the figure as missing.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "herbicides_tonnes",
+            "type": "number",
+            "description": "Herbicides (weedkillers), tonnes of active ingredient. Blank where FAO gives no split.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "insecticides_tonnes",
+            "type": "number",
+            "description": "Insecticides, tonnes of active ingredient.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fungicides_tonnes",
+            "type": "number",
+            "description": "Fungicides and bactericides, tonnes of active ingredient.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other_tonnes",
+            "type": "number",
+            "description": "Plant growth regulators, rat and mouse poisons and other pesticides, tonnes of active ingredient. Added up by DataHub from the ones FAO gives.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "kg_per_hectare",
+            "type": "number",
+            "description": "Kilograms of pesticide per hectare of cropland (arable land and permanent crops). FAO's figure. Land that grows two crops a year counts once.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Where the total comes from: official (mostly from the country; FAO also marks the US as official for 2019 to 2023, though its notes say it calculated those figures), estimated (by FAO, or taken from Eurostat's sales database), imputed (a gap filled in by FAO), external (another organization), or missing.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "external",
+                "missing"
+              ]
+            }
+          },
+          {
+            "name": "same_as_year_before",
+            "type": "string",
+            "description": "yes if the total is exactly the same as the year before, which usually means FAO had no new figure and carried the old one forward.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "FAO's note on how the total was worked out, where it gives one, such as from net trade or from Eurostat's sales database."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Pesticides used in farming, for the world, continents and country groups",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, continent, part of a continent or country group, with FAO's name. China, total is mainland China, Hong Kong, Macao and Taiwan together.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "world, continent, subregion, country group (such as the European Union) or combined area. The types overlap, so don't add them up.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "world",
+                "continent",
+                "subregion",
+                "country group",
+                "combined area"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_tonnes",
+            "type": "number",
+            "description": "All pesticides used in farming, tonnes of active ingredient (the chemical that does the work, not the bottled product). Blank where FAO marks the figure as missing.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "herbicides_tonnes",
+            "type": "number",
+            "description": "Herbicides (weedkillers), tonnes of active ingredient. Blank where FAO gives no split.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "insecticides_tonnes",
+            "type": "number",
+            "description": "Insecticides, tonnes of active ingredient.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fungicides_tonnes",
+            "type": "number",
+            "description": "Fungicides and bactericides, tonnes of active ingredient.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "other_tonnes",
+            "type": "number",
+            "description": "Plant growth regulators, rat and mouse poisons and other pesticides, tonnes of active ingredient. Added up by DataHub from the ones FAO gives.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "kg_per_hectare",
+            "type": "number",
+            "description": "Kilograms of pesticide per hectare of cropland (arable land and permanent crops). FAO's figure. Land that grows two crops a year counts once.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/summary.csv",
+      "name": "summary",
+      "title": "Latest and last official pesticide figure for each country",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, with FAO's name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166 three-letter country code.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "latest_year",
+            "type": "integer",
+            "description": "Latest year with a figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "latest_tonnes",
+            "type": "number",
+            "description": "Pesticides used in that year, tonnes of active ingredient.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "latest_kg_per_hectare",
+            "type": "number",
+            "description": "Kilograms per hectare of cropland in that year. Blank where FAO gives none.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "latest_status",
+            "type": "string",
+            "description": "Where the latest figure comes from: official (mostly from the country; FAO also marks the US as official for 2019 to 2023, though its notes say it calculated those figures), estimated (by FAO, or taken from Eurostat's sales database), imputed (a gap filled in by FAO), external (another organization).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "external"
+              ]
+            }
+          },
+          {
+            "name": "same_as_year_before",
+            "type": "string",
+            "description": "yes if the latest figure is exactly the same as the year before.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "last_official_year",
+            "type": "integer",
+            "description": "Latest year with an official figure. Blank if there has never been one."
+          },
+          {
+            "name": "last_official_tonnes",
+            "type": "number",
+            "description": "Pesticides used in the last official year, tonnes of active ingredient.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "first_year",
+            "type": "integer",
+            "description": "First year with a figure.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "first_tonnes",
+            "type": "number",
+            "description": "Pesticides used in the first year, tonnes of active ingredient.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "biggest-users",
+      "title": "Brazil's farms use 15 times as much pesticide as in 1990, the most of any country",
+      "description": "Pesticides used in farming each year, in thousand tonnes of active ingredient, to 2023, the latest year with an official figure for Brazil. Brazil went from 51,000 tonnes to 755,000 and passed the US in 2011. The US total, which FAO has worked out itself since 2019, has stayed around 400,000. China's peaked in 2013, on FAO's figures.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Brazil",
+                "United States of America",
+                "China, mainland"
+              ]
+            }
+          },
+          {
+            "filter": "toNumber(datum.year) <= 2023"
+          },
+          {
+            "filter": "isValid(datum.total_tonnes) && datum.total_tonnes !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.total_tonnes) / 1000.0",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Brazil' ? 'Brazil 755' : datum.country === 'United States of America' ? 'United States 430' : datum.country === 'China, mainland' ? 'China 218' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Brazil 755' ? 0 : datum.lab === 'United States 430' ? 0 : datum.lab === 'China 218' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, thousand tonnes",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 900
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 755",
+                    "United States 430",
+                    "China 218"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Pesticides used, thousand tonnes",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, thousand tonnes",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 900
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 755",
+                    "United States 430",
+                    "China 218"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, thousand tonnes",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 900
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 755",
+                    "United States 430",
+                    "China 218"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1990.3,
+                  "v": 51,
+                  "t": "51"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -16,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, thousand tonnes",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 900
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "per-hectare",
+      "title": "Brazil uses 12 kg of pesticide per hectare of cropland, up from 1 kg in 1990",
+      "description": "Pesticide used per hectare of cropland each year to 2023, in kilograms of active ingredient, based on sales in recent years. Brazil passed the Netherlands in 2019, and France in 2006. Some of Brazil's cropland grows two crops a year but is counted once, which pushes its figure up.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Brazil",
+                "Netherlands (Kingdom of the)",
+                "France"
+              ]
+            }
+          },
+          {
+            "filter": "toNumber(datum.year) <= 2023"
+          },
+          {
+            "filter": "isValid(datum.kg_per_hectare) && datum.kg_per_hectare !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.kg_per_hectare) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Brazil' ? 'Brazil 11.9' : datum.country === 'Netherlands (Kingdom of the)' ? 'Netherlands 7.0' : datum.country === 'France' ? 'France 3.6' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Brazil 11.9' ? 0 : datum.lab === 'Netherlands 7.0' ? 0 : datum.lab === 'France 3.6' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticide per hectare of cropland, kg",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 14
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 11.9",
+                    "Netherlands 7.0",
+                    "France 3.6"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Pesticide per hectare of cropland, kg",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticide per hectare of cropland, kg",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 14
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 11.9",
+                    "Netherlands 7.0",
+                    "France 3.6"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticide per hectare of cropland, kg",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 14
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Brazil 11.9",
+                    "Netherlands 7.0",
+                    "France 3.6"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1990.3,
+                  "v": 0.91,
+                  "t": "0.9"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -16,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticide per hectare of cropland, kg",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 14
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-type",
+      "title": "Weedkillers now make up half of all the pesticide used on the world's farms",
+      "description": "Pesticides used in farming worldwide by main type, in million tonnes of active ingredient. Herbicides have almost tripled since 1990, from 0.7 to 2 million tonnes, and gone from 38% of the total to 52%. Many figures are estimates, and about half of the jump in herbicides in 2019 comes from a new way of working out the US figure.",
+      "resources": [
+        "regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "datum.region === 'World'"
+          },
+          {
+            "fold": [
+              "herbicides_tonnes",
+              "fungicides_tonnes",
+              "insecticides_tonnes",
+              "other_tonnes"
+            ],
+            "as": [
+              "kind",
+              "v0"
+            ]
+          },
+          {
+            "filter": {
+              "field": "kind",
+              "oneOf": [
+                "herbicides_tonnes",
+                "fungicides_tonnes",
+                "insecticides_tonnes",
+                "other_tonnes"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.v0) && datum.v0 !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.v0) / 1000000.0",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.kind === 'herbicides_tonnes' ? 'Herbicides' : datum.kind === 'fungicides_tonnes' ? 'Fungicides' : datum.kind === 'insecticides_tonnes' ? 'Insecticides' : datum.kind === 'other_tonnes' ? 'Other' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Herbicides' ? 0 : datum.lab === 'Fungicides' ? -6 : datum.lab === 'Insecticides' ? 8 : datum.lab === 'Other' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, million tonnes",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Herbicides",
+                    "Fungicides",
+                    "Insecticides",
+                    "Other"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Type"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Pesticides used, million tonnes",
+                  "format": ",.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, million tonnes",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.1f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Herbicides",
+                    "Fungicides",
+                    "Insecticides",
+                    "Other"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, million tonnes",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.1f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Herbicides",
+                    "Fungicides",
+                    "Insecticides",
+                    "Other"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1990.4,
+                  "v": 0.695,
+                  "t": "0.7"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, million tonnes",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.1f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2024,
+                  "v": 2.034,
+                  "t": "2.0"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Pesticides used, million tonnes",
+                "scale": {
+                  "zero": true
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.1f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

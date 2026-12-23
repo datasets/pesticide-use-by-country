@@ -1,0 +1,211 @@
+country,iso3,latest_year,latest_tonnes,latest_kg_per_hectare,latest_status,same_as_year_before,last_official_year,last_official_tonnes,first_year,first_tonnes
+Brazil,BRA,2024,755489,11.85,estimated,yes,2023,755489,1990,51120
+United States of America,USA,2024,429501,2.78,estimated,yes,2023,429501,1990,400522
+Indonesia,IDN,2024,295413,6.74,estimated,no,,,1990,113121
+Argentina,ARG,2024,262507,5.36,estimated,yes,2022,262507,1990,26156
+"China, mainland",CHN,2024,242000,1.88,official,no,2024,242000,1990,144460
+Viet Nam,VNM,2024,161908,13.9,estimated,yes,2001,19154,1990,20912
+Canada,CAN,2024,102005,2.67,estimated,yes,2023,102005,1990,29568
+Russian Federation,RUS,2024,97018,0.78,estimated,yes,2021,97018,1992,25961
+Paraguay,PRY,2024,95596,20.59,official,no,2024,95596,1990,3380
+France,FRA,2024,69831,3.9,estimated,no,2023,64683,1990,97701
+Mexico,MEX,2024,65586,2.69,estimated,no,2023,37298,1990,26625
+Spain,ESP,2024,59858,3.63,estimated,no,2023,52907,1990,39562
+Australia,AUS,2017,59634,1.92,official,no,2017,59634,1990,17867
+Ghana,GHA,2024,53798,7.25,official,no,2024,53798,1990,66
+Türkiye,TUR,2024,53199,2.21,estimated,no,2023,57576,1990,29918
+Germany,DEU,2024,45174,3.81,estimated,no,2023,40494,1990,31289
+Nigeria,NGA,2024,44230,0.98,estimated,no,,,1990,3445
+Japan,JPN,2024,42956,10.06,official,no,2024,42956,1990,79821
+South Africa,ZAF,2024,40752,3.28,estimated,no,,,1990,16582
+India,IND,2024,40094,0.24,estimated,yes,2010,40094,1990,75000
+Italy,ITA,2024,40094,4.29,estimated,no,2023,39571,1990,100596
+Philippines,PHL,2024,37660,3.35,estimated,yes,,,1990,15154
+Colombia,COL,2024,31133,5.75,estimated,no,2023,19419,1990,18058
+Pakistan,PAK,2024,26702,0.85,estimated,yes,2013,26702,1990,16479
+Poland,POL,2024,24047,2.09,estimated,no,2023,19963,1990,5422
+Cambodia,KHM,2024,23205,5.02,estimated,no,,,1990,481
+Ecuador,ECU,2024,22310,9.81,estimated,no,2023,35220,1990,2537
+Malaysia,MYS,2024,21461,2.73,estimated,no,2023,30123,1990,23818
+Ukraine,UKR,2024,19615,0.58,official,no,2024,19615,1992,66772
+Republic of Korea,KOR,2024,19612,13.03,official,no,2024,19612,1990,25082
+United Kingdom of Great Britain and Northern Ireland,GBR,2024,16983,2.75,estimated,yes,2018,18129,1990,29517
+Uruguay,URY,2024,16446,7.45,estimated,yes,2018,16446,1990,1762
+Bangladesh,BGD,2024,15506,1.76,estimated,yes,2020,15506,1990,1266
+Guatemala,GTM,2024,14463,4.73,estimated,no,2013,19829,1990,12004
+Peru,PER,2024,14418,2.33,estimated,no,2013,7092,1990,1336
+Chile,CHL,2024,14208,7.44,estimated,no,,,1990,3369
+Morocco,MAR,2024,13697,1.52,estimated,yes,2006,13697,1990,9364
+Egypt,EGY,2024,13614,3.22,estimated,no,2015,8044,1990,13214
+Nicaragua,NIC,2022,12907,7.17,estimated,no,2012,4414,1990,575
+Bolivia (Plurinational State of),BOL,2024,12705,2.01,estimated,no,2020,19295,1990,2468
+Panama,PAN,2024,11848,19.97,estimated,no,2017,2403,1990,3309
+Myanmar,MMR,2024,11749,0.94,estimated,yes,2020,11749,1990,209
+Uganda,UGA,2024,11293,0.98,estimated,no,,,1990,535
+Costa Rica,CRI,2024,10722,19.7,official,no,2024,10722,1990,1447
+"China, Taiwan Province of",TWN,2024,10549,13.58,estimated,yes,,,1990,9954
+Honduras,HND,2024,9757,5.66,estimated,no,2012,7195,1990,4577
+Cameroon,CMR,2024,9670,1.21,estimated,yes,2001,687,1990,2227
+Romania,ROU,2024,8910,1.01,estimated,no,2023,9157,1990,25255
+Benin,BEN,2024,8895,2.06,estimated,no,,,1990,1378
+Kazakhstan,KAZ,2024,8811,0.29,estimated,yes,2022,8811,1992,17182
+Portugal,PRT,2024,8359,4.82,estimated,no,2023,8140,1990,9357
+Netherlands (Kingdom of the),NLD,2024,7793,7.51,estimated,no,2023,7263,1990,9729
+Hungary,HUN,2024,7412,1.73,estimated,no,2023,6443,1990,12756
+Republic of Moldova,MDA,2024,6979,3.36,estimated,yes,2022,6979,1992,2897
+Kenya,KEN,2024,6953,0.9,estimated,no,,,1990,444
+Israel,ISR,2024,6370,18.08,estimated,yes,2022,6370,1990,2491
+Algeria,DZA,2024,6067,0.71,estimated,yes,,,1990,5743
+Iran (Islamic Republic of),IRN,2024,5856,0.33,estimated,yes,1996,5332,1990,10644
+Belgium,BEL,2024,5519,6.22,estimated,no,2023,4801,2000,9560
+New Zealand,NZL,2024,5285,8.87,estimated,yes,2001,3333,1990,3740
+Austria,AUT,2024,5232,3.78,estimated,no,2023,5251,1990,4246
+Mongolia,MNG,2024,5115,4.53,estimated,yes,2021,5115,1990,116
+Belarus,BLR,2024,5107,0.91,official,no,2024,5107,1992,2097
+Burkina Faso,BFA,2024,4304,0.5,estimated,no,,,1990,514
+Greece,GRC,2024,4208,1.46,estimated,no,2023,4217,1990,7420
+Zambia,ZMB,2024,4197,1.09,estimated,yes,1996,1670,1990,1080
+Ethiopia,ETH,2024,4128,0.22,estimated,yes,2010,4128,1993,242
+Sri Lanka,LKA,2024,4096,1.59,official,no,2024,4096,1990,1571
+Sudan,SDN,2024,4083,0.19,estimated,yes,2019,4083,2012,2469
+Tunisia,TUN,2024,4047,0.83,estimated,no,1997,909,1990,909
+Czechia,CZE,2024,3952,1.54,estimated,no,2023,4573,1993,3545
+Venezuela (Bolivarian Republic of),VEN,2024,3928,1.19,estimated,yes,1992,3928,1990,1822
+Lithuania,LTU,2024,3658,1.57,estimated,no,2023,3013,1992,1380
+Bulgaria,BGR,2024,3647,1,estimated,no,2023,3430,1990,3906
+Finland,FIN,2024,3414,1.52,estimated,no,2023,3251,1990,4255
+Denmark,DNK,2024,3378,1.42,estimated,no,2023,3311,1990,5650
+El Salvador,SLV,2024,3307,3.79,estimated,no,2016,1419,1990,2524
+Mozambique,MOZ,2024,3287,0.38,estimated,yes,2023,3287,1990,102
+Thailand,THA,2024,3273,0.15,estimated,yes,2022,5807,1990,18849
+Saudi Arabia,SAU,2024,3213,0.7,estimated,yes,2013,5413,1990,994
+Georgia,GEO,2024,3107,7.72,official,no,2024,3107,1992,3081
+Serbia,SRB,2024,2938,1.07,estimated,no,,,2006,2240
+Dominican Republic,DOM,2024,2877,2.16,official,no,2024,2877,1990,4971
+Bosnia and Herzegovina,BIH,2024,2723,5.6,estimated,yes,2020,2723,1992,2277
+Lesotho,LSO,2024,2266,3.44,official,no,2024,2266,1990,5
+Democratic Republic of the Congo,COD,2024,2210,0.12,estimated,no,,,1990,1106
+Zimbabwe,ZWE,2024,2185,0.54,estimated,yes,2014,2185,1990,5727
+Ireland,IRL,2024,2142,4.94,estimated,no,2023,2274,1990,2014
+Switzerland,CHE,2024,2093,4.94,estimated,no,2023,1531,1990,2282
+Sweden,SWE,2024,2034,0.81,estimated,no,2023,2033,1990,2310
+Rwanda,RWA,2024,2027,1.21,estimated,yes,2016,2027,1990,157
+Syrian Arab Republic,SYR,2024,1897,0.35,estimated,yes,,,1990,845
+Lebanon,LBN,2024,1816,7.23,estimated,yes,1997,1816,1990,1221
+Slovakia,SVK,2024,1814,1.37,estimated,no,2023,1836,1993,3890
+Latvia,LVA,2024,1812,1.33,estimated,no,2023,1666,1992,1005
+Congo,COG,2024,1757,2.69,estimated,no,,,1990,41
+Libya,LBY,2024,1710,0.83,estimated,yes,,,1990,2612
+Jamaica,JAM,2024,1642,8.47,estimated,yes,,,1990,1217
+Croatia,HRV,2024,1600,1.72,estimated,no,2023,1224,1992,2304
+Haiti,HTI,2024,1534,1.18,estimated,yes,,,1990,953
+Belize,BLZ,2024,1496,11,estimated,yes,2022,1331,1990,771
+Palestine,PSE,2024,1348,11.91,estimated,yes,,,1990,1263
+Malawi,MWI,2024,1339,0.31,official,no,2024,1339,1990,172
+Kuwait,KWT,2024,1326,,estimated,no,,,1990,197
+Mauritius,MUS,2024,1255,16.79,official,no,2024,1255,1990,889
+Botswana,BWA,2024,1249,4.78,estimated,no,,,1990,351
+Eswatini,SWZ,2024,1214,6.15,estimated,no,,,1990,742
+Papua New Guinea,PNG,2024,1189,0.98,estimated,no,,,1990,801
+Nepal,NPL,2024,1175,0.6,estimated,yes,2022,1175,1990,60
+Trinidad and Tobago,TTO,2024,1173,22,estimated,yes,,,1990,336
+Qatar,QAT,2024,1105,35.11,estimated,no,,,1990,253
+Armenia,ARM,2024,1011,2.01,estimated,no,2020,639,1992,8
+Liberia,LBR,2024,1007,1.41,estimated,no,,,1990,417
+Namibia,NAM,2024,989,1.22,estimated,no,,,1990,574
+Cyprus,CYP,2024,952,7.73,estimated,no,2023,825,1990,2185
+Togo,TGO,2024,940,0.34,official,no,2024,940,1990,324
+Suriname,SUR,2024,799,14.01,estimated,no,2022,2149,1990,217
+Cuba,CUB,2024,788,0.22,estimated,yes,,,1990,4189
+Estonia,EST,2024,775,1.09,estimated,no,2022,777,1992,469
+Gabon,GAB,2024,749,1.51,estimated,no,,,1990,196
+Somalia,SOM,2024,747,0.66,estimated,yes,,,1990,35
+Slovenia,SVN,2024,713,3.09,estimated,no,2023,695,1992,1309
+Guyana,GUY,2024,698,5.54,official,no,2024,698,1990,194
+Norway,NOR,2024,698,0.86,official,no,2024,698,1990,1183
+Madagascar,MDG,2024,696,0.19,official,no,2024,696,1990,128
+Mauritania,MRT,2024,685,1.49,estimated,no,,,1990,71
+Jordan,JOR,2024,625,2.19,official,no,2024,625,1990,734
+Tajikistan,TJK,2024,617,0.59,estimated,no,,,1992,137
+Fiji,FJI,2024,612,4.42,estimated,yes,,,1990,126
+Gambia,GMB,2024,602,0.98,estimated,no,,,1990,112
+Kyrgyzstan,KGZ,2024,578,0.42,estimated,yes,2022,578,1992,2418
+Senegal,SEN,2024,576,0.15,estimated,yes,2016,831,1990,384
+Azerbaijan,AZE,2024,543,0.23,estimated,yes,2016,543,1992,149
+Cayman Islands,CYM,2024,538,,estimated,no,,,1990,569
+Iraq,IRQ,2024,512,0.09,estimated,no,2021,458,1990,692
+Turkmenistan,TKM,2024,498,0.3,estimated,yes,,,1992,506
+Aruba,ABW,2024,424,,estimated,no,,,1990,148
+Oman,OMN,2024,415,3.21,estimated,yes,,,1990,43
+Samoa,WSM,2024,409,9.5,estimated,no,2020,185,1990,48
+Sierra Leone,SLE,2024,361,0.2,estimated,yes,,,1990,261
+Maldives,MDV,2024,317,23.67,estimated,no,,,1990,38
+"China, Macao SAR",MAC,2024,316,,estimated,no,,,1990,98
+Albania,ALB,2024,296,0.44,estimated,yes,2022,296,1990,121
+Saint Lucia,LCA,2024,264,27.62,estimated,yes,,,1990,671
+Bhutan,BTN,2024,250,2.19,official,no,2024,250,1990,4
+Antigua and Barbuda,ATG,2024,245,37.72,estimated,no,,,1990,289
+French Polynesia,PYF,2024,244,9.01,estimated,no,,,1990,210
+Djibouti,DJI,2024,241,25.69,estimated,no,,,1990,21
+Lao People's Democratic Republic,LAO,2024,187,0.12,estimated,yes,2014,3,1990,21
+Bahamas,BHS,2024,178,16.19,estimated,yes,,,1990,242
+Timor-Leste,TLS,2024,160,0.83,estimated,no,,,1990,3
+Brunei Darussalam,BRN,2024,150,12.59,estimated,no,,,1990,120
+Grenada,GRD,2024,147,21.02,estimated,no,,,1990,144
+Yemen,YEM,2024,140,0.1,estimated,no,,,1990,98
+Bermuda,BMU,2024,130,,estimated,no,,,1990,21
+Luxembourg,LUX,2024,129,2.06,estimated,no,2023,116,2000,154
+Seychelles,SYC,2024,127,23.16,estimated,no,,,1990,47
+Guinea,GIN,2024,111,0.02,estimated,yes,2019,111,1990,80
+Malta,MLT,2024,110,13.75,estimated,no,2023,106,1990,326
+Montenegro,MNE,2024,101,5.29,estimated,no,2023,86,2006,1
+Saint Kitts and Nevis,KNA,2024,101,19.89,estimated,yes,,,1990,92
+North Macedonia,MKD,2024,98,0.22,estimated,yes,2009,98,1992,970
+Saint Vincent and the Grenadines,VCT,2024,92,18.49,estimated,no,,,1990,231
+Equatorial Guinea,GNQ,2024,90,0.98,estimated,no,,,1990,3
+Turks and Caicos Islands,TCA,2024,89,28.04,estimated,yes,,,1990,26
+Sint Maarten (Dutch part),SXM,2024,86,,estimated,no,,,2011,29
+Guinea-Bissau,GNB,2024,82,0.12,estimated,yes,2001,82,1990,32
+Barbados,BRB,2024,68,8.55,estimated,yes,2021,68,1990,550
+Anguilla,AIA,2024,66,,estimated,yes,,,1990,23
+Comoros,COM,2024,62,0.47,estimated,no,,,1990,14
+"China, Hong Kong SAR",HKG,2024,54,18,official,no,2024,54,1990,115
+Chad,TCD,2024,53,0.01,estimated,yes,,,1990,60
+Mayotte,MYT,2024,52,2.7,estimated,yes,,,1990,29
+Burundi,BDI,2024,50,0.04,estimated,yes,2016,50,1990,92
+Central African Republic,CAF,2024,47,0.02,estimated,no,,,1990,153
+Angola,AGO,2024,40,0.01,estimated,yes,1996,40,1990,64
+Solomon Islands,SLB,2024,40,0.38,estimated,yes,,,1990,58
+Kiribati,KIR,2024,33,0.98,estimated,yes,,,1990,3
+Eritrea,ERI,2024,28,0.04,estimated,yes,2001,28,1993,4
+Niger,NER,2024,26,0,estimated,yes,2022,26,1990,62
+Palau,PLW,2024,25,10.8,estimated,yes,,,1991,7
+Côte d'Ivoire,CIV,2024,23,0,estimated,yes,2021,23,1990,16
+Faroe Islands,FRO,2024,23,,estimated,yes,2020,23,1990,19
+Tonga,TON,2024,20,0.65,estimated,yes,2018,22,1990,11
+New Caledonia,NCL,2024,18,2.36,official,no,2024,18,1990,324
+Sao Tome and Principe,STP,2024,18,0.41,estimated,yes,,,1990,7
+British Virgin Islands,VGB,2024,17,5.64,estimated,yes,,,1990,14
+Montserrat,MSR,2024,16,7.97,estimated,yes,,,1990,15
+Vanuatu,VUT,2024,16,0.13,estimated,yes,,,1990,172
+Andorra,AND,2024,15,21.06,estimated,no,,,1990,14
+Cook Islands,COK,2024,15,4.37,estimated,yes,,,1990,10
+Guam,GUM,2024,13,1.61,estimated,no,,,1990,20
+Micronesia (Federated States of),FSM,2024,12,5.1,estimated,yes,,,1991,20
+Wallis and Futuna Islands,WLF,2024,10,2.96,estimated,yes,,,1990,10
+Greenland,GRL,2024,9,,estimated,yes,,,1990,3
+Naoero,NRU,2024,6,18.82,estimated,no,,,1990,23
+Cabo Verde,CPV,2024,5,0.07,estimated,yes,2001,5,1990,1
+"Ascension, Saint Helena and Tristan da Cunha",SHN,2024,4,0.93,estimated,no,,,1990,1
+Bahrain,BHR,2024,4,0.86,official,no,2024,4,1990,14
+Mali,MLI,2024,4,0,estimated,yes,,,1990,254
+Holy See,VAT,2024,2,,estimated,yes,,,1990,2
+Iceland,ISL,2024,2,0.02,estimated,yes,2023,2,1990,3
+Tuvalu,TUV,2024,2,0.84,estimated,yes,,,1990,2
+Falkland Islands (Malvinas),FLK,2024,1,,estimated,yes,,,1990,3
+Tokelau,TKL,2024,1,1.85,estimated,yes,,,1990,6
+United Republic of Tanzania,TZA,2024,1,0,estimated,yes,1998,1,1990,20
+Niue,NIU,2024,0,0.02,estimated,no,,,1990,0
+Norfolk Island,NFK,2024,0,,estimated,no,,,1990,1
+Northern Mariana Islands,MNP,2024,0,0.31,estimated,yes,,,1991,2
+Pitcairn,PCN,2024,0,,estimated,yes,,,1990,7
